@@ -26,7 +26,7 @@ export const MessageBubble = memo(function MessageBubble({ role, content }) {
     );
   }
   return (
-    <article aria-label="Downbot" className="flex gap-4">
+    <article aria-label="MultiModel AI" className="flex gap-4">
       <AssistantAvatar />
       <div className="min-w-0 flex-1 pt-0.5"><MarkdownMessage content={content} /></div>
     </article>
@@ -49,7 +49,7 @@ export function StreamingMessage() {
 
   if (!latest) return null;
   return (
-    <article ref={ref} aria-label="Downbot" aria-busy={latest.status !== 'error'} className="flex gap-4">
+    <article ref={ref} aria-label="MultiModel AI" aria-busy={latest.status !== 'error'} className="flex gap-4">
       <AssistantAvatar />
       <div className="min-w-0 flex-1 space-y-4 pt-0.5">
         {latest.status === 'pending' ? (
@@ -59,7 +59,7 @@ export function StreamingMessage() {
                 <span key={delay} className="size-1.5 animate-bounce rounded-full bg-forest motion-reduce:animate-none" style={{ animationDelay: `${delay}ms` }} />
               ))}
             </span>
-            Downbot is thinking...
+            MultiModel AI is thinking...
           </p>
         ) : latest.content && (
           <div className={latest.status === 'streaming' ? 'markdown-streaming' : undefined}>

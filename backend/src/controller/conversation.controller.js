@@ -82,10 +82,16 @@ export async function handleMessage(req, res, next) {
   res.end();
 }
 
-export async function getAllConversations(req,res,next){
-    const user = req.user;
-    const converations = await findConversationsByUser(user.id)
-    return sendSuccess(res,200,'Conversation fetched successfully',{conversations})
+export async function getAllConversations(req, res, next) {
+  const user = req.user;
+  const conversations = await findConversationsByUser(user.id);
+
+  return sendSuccess(
+    res,
+    200,
+    'Conversation fetched successfully',
+    { conversations }
+  );
 }
 
 export async function getMessagesByConversation(req,res,next){

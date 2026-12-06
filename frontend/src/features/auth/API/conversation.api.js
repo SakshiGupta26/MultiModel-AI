@@ -10,7 +10,7 @@ export class ConversationApiError extends Error {
 
 export function getConversationError(error) {
   if (error instanceof ConversationApiError) return error.message;
-  if (error instanceof TypeError) return 'We could not reach Downbot. Check your connection and try again.';
+  if (error instanceof TypeError) return 'We could not reach MultiModel AI. Check your connection and try again.';
   console.error('Unexpected conversation error:', error);
   return 'Something went wrong. Please try again.';
 }
@@ -21,7 +21,7 @@ async function toApiError(response) {
   if (body?.success === false && typeof body.message === 'string') {
     return new ConversationApiError(body.message, response.status);
   }
-  return new ConversationApiError('Downbot is temporarily unavailable. Please try again.', response.status);
+  return new ConversationApiError('MultiModel AI is temporarily unavailable. Please try again.', response.status);
 }
 
 export function normalizeConversation(conversation) {

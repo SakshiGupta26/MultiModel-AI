@@ -58,7 +58,7 @@ describe('chat page', () => {
     const { user, store } = setup();
     await screen.findByRole('list', { name: 'Conversations' });
     const stream = controllableSend();
-    await user.type(screen.getByLabelText('Message Downbot'), 'Explain SSE{Enter}');
+    await user.type(screen.getByLabelText('Message MultiModel AI'), 'Explain SSE{Enter}');
     expect(screen.getByText('Explain SSE')).toBeVisible();
     expect(screen.getByRole('status')).toHaveTextContent('thinking');
     expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled();
@@ -102,10 +102,10 @@ describe('chat page', () => {
     const { user, store } = setup();
     await screen.findByRole('list', { name: 'Conversations' });
     conversationApi.send.mockRejectedValue(new TypeError('Failed to fetch'));
-    await user.type(screen.getByLabelText('Message Downbot'), 'Hi{Enter}');
-    expect(await screen.findByRole('alert')).toHaveTextContent('could not reach Downbot');
+    await user.type(screen.getByLabelText('Message MultiModel AI'), 'Hi{Enter}');
+    expect(await screen.findByRole('alert')).toHaveTextContent('could not reach MultiModel AI');
     expect(screen.getByRole('button', { name: 'Send message' })).toBeDisabled();
-    await user.type(screen.getByLabelText('Message Downbot'), 'Again');
+    await user.type(screen.getByLabelText('Message MultiModel AI'), 'Again');
     expect(screen.getByRole('button', { name: 'Send message' })).toBeEnabled();
 
     act(() => { store.dispatch(sessionCleared()); });

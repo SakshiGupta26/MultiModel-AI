@@ -38,7 +38,7 @@ export function Composer() {
     <div className="shrink-0 px-4 pt-2 pb-5 sm:px-8">
       <form onSubmit={submit} className="mx-auto w-full max-w-3xl">
         <div className="flex items-end gap-3 rounded-2xl border border-field-line bg-surface p-2.5 pl-5 shadow-[0_8px_30px_-12px_rgb(0_0_0/0.18)] transition-colors focus-within:border-forest">
-          <label htmlFor="chat-input" className="sr-only">Message Downbot</label>
+          <label htmlFor="chat-input" className="sr-only">Message MultiModel AI</label>
           <textarea
             id="chat-input"
             ref={textarea}
@@ -46,7 +46,7 @@ export function Composer() {
             value={value}
             onChange={(event) => setValue(event.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder="Message Downbot..."
+            placeholder="Message MultiModel AI..."
             className="max-h-[200px] min-h-11 flex-1 resize-none bg-transparent py-2.5 text-[15px] leading-6 text-ink placeholder:text-placeholder focus:outline-none"
           />
           <button type="submit" disabled={!ready} aria-label="Send message"
@@ -54,7 +54,7 @@ export function Composer() {
             <ArrowUp size={18} />
           </button>
         </div>
-        <p className="mt-2.5 text-center text-[11px] text-muted">Press Enter to send, Shift + Enter for a new line. Downbot can make mistakes.</p>
+        <p className="mt-2.5 text-center text-[11px] text-muted">Press Enter to send, Shift + Enter for a new line. MultiModel AI can make mistakes.</p>
       </form>
     </div>
   );

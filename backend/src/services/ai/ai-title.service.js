@@ -4,7 +4,7 @@ import { env } from "../../config/env.js"
 import * as z from "zod"
 
 const model = new ChatGroq({
-  model: "llama-3.3-70b-versatile",
+  model: "openai/gpt-oss-120b",
   apiKey: env.GROQ_API_KEY,
   temperature: 0,
 });

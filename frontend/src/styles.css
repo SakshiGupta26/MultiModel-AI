@@ -51,17 +51,17 @@
   .markdown li::marker { @apply text-muted; }
   .markdown li:has(> input[type="checkbox"]) { @apply list-none -ml-6; }
   .markdown input[type="checkbox"] { @apply mr-2 accent-forest; }
-  .markdown blockquote { @apply border-l-2 border-chip-line pl-4 text-muted; }
+  .markdown blockquote { @apply border-l-2 border-line pl-4 text-muted; }
   .markdown hr { @apply my-6 border-line; }
   .markdown :not(pre) > code { @apply rounded-md bg-sage px-1.5 py-0.5 font-mono text-[0.85em] text-forest; }
-  .markdown pre { @apply overflow-x-auto rounded-xl border border-line bg-field p-4 text-[13px] leading-6; }
+  .markdown pre { @apply overflow-x-auto rounded-xl border border-line bg-canvas p-4 text-[13px] leading-6; }
   .markdown pre code { @apply font-mono; }
   .markdown-table { @apply overflow-x-auto rounded-xl border border-line; }
   .markdown table { @apply w-full border-collapse text-left text-sm; }
   .markdown thead { @apply bg-sage; }
   .markdown th { @apply px-4 py-2.5 font-semibold whitespace-nowrap text-forest; }
   .markdown td { @apply border-t border-line px-4 py-2.5 align-top; }
-  .markdown tbody tr:nth-child(even) { @apply bg-field; }
+  .markdown tbody tr:nth-child(even) { @apply bg-canvas; }
 
   /* Blinking caret after the last streamed block. */
   .markdown-streaming .markdown > :last-child::after {

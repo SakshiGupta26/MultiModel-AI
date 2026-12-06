@@ -18,7 +18,6 @@ const conversationSlice = createSlice({
   reducers: {
     conversationsLoaded(state, { payload }) {
       const known = new Set(payload.map(({ id }) => id));
-      // Keep conversations created locally while the list request was in flight.
       const local = state.conversation.filter(({ id }) => !known.has(id));
       state.conversation = [...local, ...[...payload].sort(byNewest)];
     },

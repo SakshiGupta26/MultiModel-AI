@@ -62,7 +62,7 @@ describe('authentication UI', () => {
     await user.type(screen.getByLabelText('Password'), 'thoughtful1');
     await user.click(screen.getByRole('button', { name: 'Create account' }));
     expect(await screen.findByRole('heading', { name: "What's on your mind?" })).toBeVisible();
-    expect(screen.getByLabelText('Message Downbot')).toBeVisible()
+    expect(screen.getByLabelText('Message MultiModel AI')).toBeVisible()
     expect(authApi.register).toHaveBeenCalledWith({
       name: 'Alex Morgan', email: 'alex@example.com', password: 'thoughtful1',
     });

@@ -12,6 +12,3 @@ export async function findConversationsByUser(userId) {
   return ConversationModel.find({ user: userId });
 }
 
-export async function findConversationsByUser(userId){
-  return ConversationModel.find({user:userId})
-}
