@@ -6,9 +6,21 @@ import {
   createMessage,
 } from '../DAO/message.dao.js';
 import model from '../services/ai/main.service.js';
-import { HumanMessage, AIMessage } from 'langchain';
+import { HumanMessage, AIMessage ,SystemMessage} from 'langchain';
 import { sendSuccess } from '../utils/apiResponse.js';
+import {MCPAdapter} from '@langchain/mcp-adapters';
+import { createAgent } from 'langchain';
+import { env } from '../config/env.js';
 
+const adapter = new MCPAdapter({
+  servers: {
+    tavily: {
+      url:env.TAVILY_URL
+    }
+  }
+});
+
+const tools = await adapter.listTools();
 
 export async function handleMessage(req, res, next) {
   const { content, conversation: conversationId } = req.body;
@@ -52,7 +64,22 @@ export async function handleMessage(req, res, next) {
     conversation: conversation._id,
   });
 
-  const stream = await model.stream(messages);
+  const agent = createAgent({
+    model,
+    tools
+  })
+
+  const stream = await agent.stream({
+    messages:[
+      new SystemMessage(`
+          -Your name is MultiModel AI
+        `),
+        ...messages
+    ]
+  },{
+    streamMode:"messages"
+  }
+);
 
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
@@ -67,7 +94,7 @@ export async function handleMessage(req, res, next) {
 
   let aiChunk = null;
 
-  for await (const chunk of stream) {
+  for await (const [chunk] of stream) {
     aiChunk = aiChunk === null ? chunk : aiChunk.concat(chunk);
 
     res.write(`data: ${JSON.stringify({ chunk: chunk.content })}\n\n`);
