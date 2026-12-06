@@ -5,7 +5,7 @@ import { connectDB, disconnectDB } from './config/db.js';
 try {
   await connectDB();
   const server = app.listen(env.port, () => {
-    console.info(`Downbot API listening on http://localhost:${env.port}`);
+    console.info(`MultiModel API listening on http://localhost:${env.port}`);
   });
   server.on('error', (error) => {
     console.error('HTTP server failed:', error);
