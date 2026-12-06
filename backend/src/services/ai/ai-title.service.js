@@ -1,12 +1,13 @@
 import {ChatGroq} from "@langchain/groq"
-import {SystemMessage,HumanMessage, HumanMessage} from "langchain"
+import { SystemMessage, HumanMessage } from "langchain";
 import { env } from "../../config/env.js"
 import * as z from "zod"
 
 const model = new ChatGroq({
-    model:"qwen/qwen3.8-27b",
-    apiKey: env.GROQ_API_KEY
-})
+  model: "llama-3.3-70b-versatile",
+  apiKey: env.GROQ_API_KEY,
+  temperature: 0,
+});
 
 const structureModel = model.withStructuredOutput(z.object({
     title: z.string().min(1).max(60).describe("The title of the conversation on the basis of te user's message")
@@ -22,9 +23,9 @@ export async function generateTitle(message){
         -Avoid using generic titles like "Chat" or "Conversation"
         -Foucs on the main topic or intent of the user's message.
         `)
-    const HumanMessage = new HumanMessage(message)
+    const humanMessage = new HumanMessage(message)
 
-    const response = await structureModel.invoke([systemMessage,HumanMessage])
+    const response = await structureModel.invoke([systemMessage,humanMessage])
 
     return response
 }

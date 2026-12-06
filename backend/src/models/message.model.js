@@ -16,7 +16,9 @@ export const messageSchema = new mongoose.Schema({
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Conversation', required: true
   },
-}, { timestamps: { createdAt: 'createdAt', updatedAt: false } });
+}, {
+   timestamps: { createdAt: 'createdAt', updatedAt: false }
+   });
 
 messageSchema.index({ conversation: 1, createdAt: 1 });
 

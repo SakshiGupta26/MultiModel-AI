@@ -3,16 +3,16 @@ import jwt from 'jsonwebtoken';
 import { env } from '../config/env.js';
 import { AppError } from './AppError.js';
 
-const issuer = 'downbot';
+const issuer = 'multimodel';
 
 export function issueTokens(user) {
   const payload = { id: String(user.id), email: user.email };
   return {
     accessToken: jwt.sign(payload, env.accessTokenSecret, {
-      algorithm: 'HS256', expiresIn: '15m', issuer, audience: 'downbot:access', jwtid: randomUUID(),
+      algorithm: 'HS256', expiresIn: '15m', issuer, audience: 'multimodel:access', jwtid: randomUUID(),
     }),
     refreshToken: jwt.sign(payload, env.refreshTokenSecret, {
-      algorithm: 'HS256', expiresIn: '7d', issuer, audience: 'downbot:refresh', jwtid: randomUUID(),
+      algorithm: 'HS256', expiresIn: '7d', issuer, audience: 'multimodel:refresh', jwtid: randomUUID(),
     }),
   };
 }
@@ -27,9 +27,9 @@ function verify(token, secret, audience) {
 }
 
 export function verifyAccessToken(token) {
-  return verify(token, env.accessTokenSecret, 'downbot:access');
+  return verify(token, env.accessTokenSecret, 'multimodel:access');
 }
 
 export function verifyRefreshToken(token) {
-  return verify(token, env.refreshTokenSecret, 'downbot:refresh');
+  return verify(token, env.refreshTokenSecret, 'multimodel:refresh');
 }

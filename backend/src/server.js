@@ -33,6 +33,6 @@ try {
   process.on('SIGINT', shutdown);
   process.on('SIGTERM', shutdown);
 } catch (error) {
-  console.error('Unable to start Downbot API:', error);
+  console.error('Unable to start multimodel API:', error);
   process.exitCode = 1;
 }
