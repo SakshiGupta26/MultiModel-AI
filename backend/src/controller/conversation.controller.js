@@ -1,5 +1,5 @@
 import { generateTitle } from '../services/ai/ai-title.service.js';
-import { createConversation, findConversationByIdAndUser } from '../DAO/conversation.dao.js';
+import { createConversation, findConversationByIdAndUser,findConversationsByUser } from '../DAO/conversation.dao.js';
 import { AppError } from '../utils/AppError.js';
 import {
   findMessagesByConversation,
@@ -7,6 +7,7 @@ import {
 } from '../DAO/message.dao.js';
 import model from '../services/ai/main.service.js';
 import { HumanMessage, AIMessage } from 'langchain';
+import { sendSuccess } from '../utils/apiResponse.js';
 
 
 export async function handleMessage(req, res, next) {
@@ -79,4 +80,24 @@ export async function handleMessage(req, res, next) {
   });
 
   res.end();
+}
+
+export async function getAllConversations(req,res,next){
+    const user = req.user;
+    const converations = await findConversationsByUser(user.id)
+    return sendSuccess(res,200,'Conversation fetched successfully',{conversations})
+}
+
+export async function getMessagesByConversation(req,res,next){
+    const {conversationId} = req.params;
+    const user = req.user;
+    const conversation = await findConversationByIdAndUser(conversationId,user.id)
+
+    if(!conversation){
+        return next(new AppError(404,'Conversation not found'))
+    }
+
+    const messages = await findMessagesByConversation(conversation.id)
+
+    return sendSuccess(res,200,'Messages fetched successfully',{messages})
 }
